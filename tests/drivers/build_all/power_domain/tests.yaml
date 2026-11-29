@@ -12,3 +12,12 @@ tests:
     extra_configs:
       - CONFIG_PM_DEVICE=y
       - CONFIG_PM_DEVICE_RUNTIME=y
+  drivers.power_domain.build.no_multithreading:
+    filter: CONFIG_ARCH_HAS_SINGLE_THREAD_SUPPORT
+    platform_allow:
+      - qemu_cortex_m3
+    integration_platforms:
+      - qemu_cortex_m3
+    extra_configs:
+      - CONFIG_MULTITHREADING=n
+      - CONFIG_TEST_USERSPACE=n
