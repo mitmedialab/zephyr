@@ -58,7 +58,7 @@ static int pd_gpio_pm_action(const struct device *dev,
 	int rc = 0;
 
 	/* Validate that blocking API's can be used */
-	if (!k_can_yield()) {
+	if (IS_ENABLED(CONFIG_MULTITHREADING) && !k_can_yield()) {
 		LOG_ERR("Blocking actions cannot run in this context");
 		return -ENOTSUP;
 	}
